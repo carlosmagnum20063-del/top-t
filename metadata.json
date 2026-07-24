@@ -1,0 +1,8 @@
+{
+  "name": "Top-T High Performance Formula",
+  "description": "Top-T High Conversion Landing Page for Natural Testosterone & Vitality Booster.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

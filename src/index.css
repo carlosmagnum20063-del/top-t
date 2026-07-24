@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-headline: "Oswald", "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  --color-primary-red: #D00101;
+  --color-cta-green: #00BE00;
+  --color-cta-green-hover: #009e00;
+}
+
+body {
+  @apply bg-zinc-950 text-zinc-100 antialiased font-sans selection:bg-[#D00101] selection:text-white;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+  letter-spacing: -0.02em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom glow animations and high conversion CTA effects */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(0, 190, 0, 0.4), 0 0 30px rgba(0, 190, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(0, 190, 0, 0.8), 0 0 50px rgba(0, 190, 0, 0.4);
+  }
+}
+
+@keyframes redGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 20px rgba(208, 1, 1, 0.3));
+  }
+  50% {
+    filter: drop-shadow(0 0 35px rgba(208, 1, 1, 0.7));
+  }
+}
+
+.btn-cta-green {
+  background-color: #00BE00;
+  color: #ffffff;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: pulseGlow 2.5s infinite;
+}
+
+.btn-cta-green:hover {
+  background-color: #00D600;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 214, 0, 0.6);
+}
+
+.btn-cta-green:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.red-glow {
+  animation: redGlow 3s infinite;
+}
+
+.bg-dark-overlay {
+  background: linear-gradient(180deg, rgba(9, 9, 11, 0.85) 0%, rgba(9, 9, 11, 0.95) 100%);
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
